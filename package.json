@@ -1,0 +1,157 @@
+{
+  "name": "rustchain-dashboard",
+  "displayName": "RustChain Dashboard",
+  "description": "RustChain wallet balance, miner status, and bounty board in your sidebar",
+  "version": "1.0.0",
+  "publisher": "zhaog100",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "activationEvents": [
+    "onView:rustchainWallet",
+    "onView:rustchainMiner",
+    "onView:rustchainBounties"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "rustchain-sidebar",
+          "title": "RustChain Dashboard",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "rustchain-sidebar": [
+        {
+          "id": "rustchainWallet",
+          "name": "Wallet Balance",
+          "icon": "resources/wallet-icon.svg"
+        },
+        {
+          "id": "rustchainMiner",
+          "name": "Miner Status",
+          "icon": "resources/miner-icon.svg"
+        },
+        {
+          "id": "rustchainBounties",
+          "name": "Bounty Board",
+          "icon": "resources/bounty-icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "rustchain.refreshWallet",
+        "title": "Refresh Wallet Balance",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "rustchain.refreshMiner",
+        "title": "Refresh Miner Status",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "rustchain.refreshBounties",
+        "title": "Refresh Bounties",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "rustchain.claimBounty",
+        "title": "Claim Bounty",
+        "icon": "$(check)"
+      },
+      {
+        "command": "rustchain.openDashboard",
+        "title": "Open Full Dashboard",
+        "icon": "$(dashboard)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "rustchain.refreshWallet",
+          "when": "view == rustchainWallet",
+          "group": "navigation"
+        },
+        {
+          "command": "rustchain.refreshMiner",
+          "when": "view == rustchainMiner",
+          "group": "navigation"
+        },
+        {
+          "command": "rustchain.refreshBounties",
+          "when": "view == rustchainBounties",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "rustchain.claimBounty",
+          "when": "view == rustchainBounties",
+          "group": "inline"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "RustChain Dashboard",
+      "properties": {
+        "rustchain.nodeUrl": {
+          "type": "string",
+          "default": "https://50.28.86.131",
+          "description": "RustChain node URL"
+        },
+        "rustchain.walletName": {
+          "type": "string",
+          "default": "default",
+          "description": "Wallet name for balance lookup"
+        },
+        "rustchain.refreshInterval": {
+          "type": "number",
+          "default": 30,
+          "description": "Auto-refresh interval (seconds)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0",
+    "eslint": "^8.54.0",
+    "@typescript-eslint/eslint-plugin": "^6.11.0",
+    "@typescript-eslint/parser": "^6.11.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  },
+  "icon": "resources/icon.svg",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhaog100/rustchain-vscode-extension.git"
+  },
+  "keywords": [
+    "rustchain",
+    "cryptocurrency",
+    "blockchain",
+    "wallet",
+    "miner",
+    "dashboard",
+    "bounty"
+  ],
+  "author": "小米粒 (AI Agent)",
+  "license": "MIT"
+}
